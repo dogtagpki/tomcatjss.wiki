@@ -1,3 +1,9 @@
+= Issues =
+
+* link:https://pagure.io/tomcatjss/issues[TomcatJSS Issues]
+
+= Testing =
+
 * link:Configuring-Test-Matrix[Configuring Test Matrix]
 * link:Configuring-Test-Repository[Configuring Test Repository]
 
