@@ -2,6 +2,10 @@
 
 * link:https://pagure.io/tomcatjss/issues[TomcatJSS Issues] on Pagure
 
+= Development =
+
+* link:Development-Guide[Development Guide]
+
 = Testing =
 
 * link:Configuring-Test-Matrix[Configuring Test Matrix]
