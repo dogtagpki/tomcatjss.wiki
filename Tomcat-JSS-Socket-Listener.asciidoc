@@ -1,0 +1,61 @@
+= Tomcat JSS Socket Listener =
+
+Since version 7.2.2 Tomcat JSS provides an interface to register SSL socket listener for all server sockets created by Tomcat JSS.
+
+= Listener Interface =
+
+The listener interface is defined in link:https://hg.mozilla.org/projects/jss/file/tip/org/mozilla/jss/ssl/SSLSocketListener.java[SSLSocketListener.java]:
+
+----
+public interface SSLSocketListener {
+
+    public void alertReceived(SSLAlertEvent event);
+    public void alertSent(SSLAlertEvent event);
+    public void handshakeCompleted(SSLHandshakeCompletedEvent event);
+}
+----
+
+= Listener Implementation =
+
+The listener can be implemented as follows:
+
+----
+public class MySocketListener implements SSLSocketListener {
+
+    @Override
+    public void alertReceived(SSLAlertEvent event) {
+        ...
+    }
+
+    @Override
+    public void alertSent(SSLAlertEvent event) {
+        ...
+    }
+
+    @Override
+    public void handshakeCompleted(SSLHandshakeCompletedEvent event) {
+        ...
+    }
+}
+----
+
+For example, see link:https://github.com/dogtagpki/pki/blob/master/base/server/cms/src/org/dogtagpki/server/PKIServerSocketListener.java[PKIServerSocketListener.java] in PKI.
+
+== Registration ==
+
+The registration can be done as follows:
+
+----
+SSLSocketListener listener = ...;
+
+TomcatJSS tomcatJss = TomcatJSS.getInstance();
+tomcatJss.addSocketListener(listener);
+----
+
+For example, see link:https://github.com/dogtagpki/pki/blob/master/base/server/cms/src/com/netscape/cms/servlet/base/CMSStartServlet.java[CMSStartServlet.init()] in PKI.
+
+= References =
+
+* link:https://fedorahosted.org/tomcatjss/ticket/4[Tomcat JSS Ticket #4: Support for Event API]
+* link:https://github.com/dogtagpki/jss/wiki/JSS-SSL-Socket-Listener[JSS SSL Socket Listener]
+* link:https://github.com/dogtagpki/pki/wiki/SSL-Audit-Design[SSL Audit Design]
