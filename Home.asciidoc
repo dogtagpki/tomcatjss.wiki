@@ -4,6 +4,7 @@
 
 = Development =
 
+* link:Programming-Guide[Programming Guide]
 * link:Development-Guide[Development Guide]
 
 = Testing =
