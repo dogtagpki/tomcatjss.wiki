@@ -162,7 +162,7 @@ passwordClass=org.apache.tomcat.util.net.jss.PlainPasswordFile
 certdbDir=/var/lib/pki/pki-tomcat/alias
 ----
 
-The default JSS Connector settings will be stored in the default tomcatjss.conf (i.e. `/usr/share/pki/server/conf/tomcatjss.conf`):
+The default JSS Connector settings will be stored in the default `tomcatjss.conf` (i.e. `/usr/share/pki/server/conf/tomcatjss.conf`):
 
 ----
 enableOCSP=false
@@ -255,7 +255,7 @@ sslRangeCiphers=\
  +TLS_RSA_WITH_AES_256_CBC_SHA
 ----
 
-The default values can be overwritten by specifying the customized values in the instance's tomcatjss.conf, for example:
+The default values can be overwritten by specifying the customized values in the instance's `tomcatjss.conf`, for example:
 
 ----
 # enable OCSP
