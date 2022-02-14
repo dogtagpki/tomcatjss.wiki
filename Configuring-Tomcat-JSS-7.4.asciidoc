@@ -1,0 +1,26 @@
+= JSS Configuration =
+
+Create `/var/lib/tomcats/pki/conf/jss.conf`:
+
+----
+certdbDir=/var/lib/tomcats/pki/alias
+passwordFile=/var/lib/tomcats/pki/conf/password.conf
+----
+
+Then:
+
+----
+$ chown tomcat.tomcat /var/lib/tomcats/pki/conf/jss.conf
+----
+
+= Tomcat Listener =
+
+Add the following element into `/var/lib/tomcats/pki/conf/server.xml`:
+
+----
+<Server ...>
+    <Listener
+        className="org.dogtagpki.tomcat.JSSListener"
+        configFile="/var/lib/tomcats/pki/conf/jss.conf"/>
+</Server>
+----
