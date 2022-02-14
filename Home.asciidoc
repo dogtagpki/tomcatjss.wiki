@@ -1,14 +1,5 @@
-= Issues =
+= Documentation =
 
-* link:https://pagure.io/tomcatjss/issues[TomcatJSS Issues] on Pagure
-
-= Development =
-
+* link:User-Guide[User Guide]
 * link:Programming-Guide[Programming Guide]
 * link:Development-Guide[Development Guide]
-
-= Testing =
-
-* link:Configuring-Test-Matrix[Configuring Test Matrix]
-* link:Configuring-Test-Repository[Configuring Test Repository]
-
