@@ -1,3 +1,7 @@
+= Overview =
+
+This page has been moved to https://github.com/dogtagpki/jss/wiki/Configuring-Tomcat-Listener.
+
 = Configuring Tomcat JSS =
 
 * link:Configuring-Tomcat-JSS-7.4[Configuring Tomcat JSS 7.4]
