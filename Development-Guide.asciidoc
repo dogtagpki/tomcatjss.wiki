@@ -4,7 +4,7 @@
 
 = Issues =
 
-* link:https://pagure.io/tomcatjss/issues[TomcatJSS Issues] on Pagure
+* link:https://pagure.io/tomcatjss/issues[Tomcat JSS Issues] on Pagure
 
 = Testing =
 
