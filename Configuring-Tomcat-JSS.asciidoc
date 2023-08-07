@@ -1,6 +1,6 @@
 = Overview =
 
-This page has been moved to https://github.com/dogtagpki/jss/wiki/Configuring-Tomcat.
+This page has been moved to https://github.com/dogtagpki/jss/wiki/Configuring-Tomcat-Listener.
 
 = Configuring Tomcat JSS =
 
