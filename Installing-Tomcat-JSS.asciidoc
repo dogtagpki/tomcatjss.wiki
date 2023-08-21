@@ -1,0 +1,66 @@
+= Installation =
+
+To install JSS Connector package:
+
+----
+$ dnf install dogtag-tomcatjss
+----
+
+= Installing JSS Connector =
+
+Create NSS database:
+
+----
+$ cd /usr/share/tomcat
+$ echo Secret.123 > password.txt
+$ mkdir -p nssdb
+$ certutil -N -d nssdb -f password.txt
+$ chown -R root.tomcat nssdb
+$ chmod -R g+rw nssdb
+$ echo "sslserver" > serverCertNick.conf
+$ echo "internal=`cat password.txt`" > password.conf
+----
+
+Then link:https://github.com/dogtagpki/pki/wiki/Creating-Self-Signed-SSL-Server-Certificate-with-NSS[create] a self-signed SSL server certificate.
+
+Create links to JSS Connector library:
+
+----
+$ mkdir -p common/lib
+$ ln -s /usr/lib64/jss/jss4.jar common/lib
+$ ln -s /usr/share/java/commons-lang.jar common/lib
+$ ln -s /usr/share/java/commons-logging.jar common/lib
+$ ln -s /usr/share/java/tomcatjss.jar common/lib
+----
+
+Edit `$CATALINA_BASE/conf/catalina.properties` to include JSS Connector library:
+
+----
+common.loader="${catalina.base}/lib","${catalina.base}/lib/*.jar","${catalina.home}/lib","${catalina.home}/lib/*.jar","${catalina.base}/common/lib/*.jar"
+----
+
+Uncomment the SSL connector in `$CATALINA_BASE/conf/server.xml` and configure a JSS `Connector` as follows:
+
+----
+<Connector
+    port="8443"
+    protocol="org.apache.coyote.http11.Http11Protocol"
+    maxThreads="150"
+    SSLEnabled="true"
+    scheme="https"
+    secure="true"
+    clientAuth="false"
+    sslProtocol="TLS"
+    sslImplementationName="org.apache.tomcat.util.net.jss.JSSImplementation"
+    serverCertNickFile="/usr/share/tomcat/serverCertNick.conf"
+    passwordFile="/usr/share/tomcat/password.conf"
+    passwordClass="org.apache.tomcat.util.net.jss.PlainPasswordFile"
+    certdbDir="/usr/share/tomcat/nssdb"
+/>
+----
+
+= See Also =
+
+* link:https://www.dogtagpki.org/wiki/Tomcat_Class_Loader[Tomcat Class Loader]
+* link:https://www.dogtagpki.org/wiki/Tomcat_SSL[Tomcat SSL]
+* link:https://www.dogtagpki.org/wiki/SSL[SSL]
