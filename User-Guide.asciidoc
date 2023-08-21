@@ -1,1 +1,2 @@
 * link:Configuring-Tomcat-JSS[Configuring Tomcat JSS]
+* link:Configuring-Tomcat-JSS-Logging[Configuring Tomcat JSS Logging]
